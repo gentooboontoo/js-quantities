@@ -1584,5 +1584,26 @@ describe("js-quantities", function() {
         expect(Qty(1, "sqft").to("m2").format()).toBe("0.09290304 m2");
       });
     });
+
+    describe("US customary units defined exactly (#153)", function() {
+      it("should define volumes from the US gallon of 231 cubic inches", function() {
+        expect(Qty("231 in^3").to("gal").scalar).toBeCloseTo(1, 14);
+        expect(Qty("4 qt").to("gal").scalar).toBeCloseTo(1, 14);
+        expect(Qty("8 pt").to("gal").scalar).toBeCloseTo(1, 14);
+        expect(Qty("16 cup").to("gal").scalar).toBeCloseTo(1, 14);
+        expect(Qty("128 floz").to("gal").scalar).toBeCloseTo(1, 14);
+        expect(Qty("2 tbsp").to("floz").scalar).toBeCloseTo(1, 14);
+        expect(Qty("6 tsp").to("floz").scalar).toBeCloseTo(1, 14);
+        expect(Qty("2150.42 in^3").to("bu").scalar).toBeCloseTo(1, 14);
+      });
+
+      it("should define the other units exactly", function() {
+        expect(Qty("16 oz").to("lb").scalar).toBeCloseTo(1, 14);
+        expect(Qty("1 lbf").to("N").scalar).toBe(4.4482216152605);
+        expect(Qty("1 psi").to("lbf/in^2").scalar).toBeCloseTo(1, 14);
+        expect(Qty("1 hp").to("ft*lbf/s").scalar).toBeCloseTo(550, 11);
+        expect(Qty("1 kn").to("m/h").scalar).toBeCloseTo(1852, 11);
+      });
+    });
   });
 });

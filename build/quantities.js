@@ -264,7 +264,7 @@ SOFTWARE.
     "<metric-ton>":[["t","tonne","metric-ton"], 1000, "mass", ["<kilogram>"]],
     "<carat>" : [["ct","carat","carats"], 0.0002, "mass", ["<kilogram>"]],
     "<pound>" : [["lbs","lb","pound","pounds","#"], 0.45359237, "mass", ["<kilogram>"]],
-    "<ounce>" : [["oz","ounce","ounces"], 0.0283495231, "mass", ["<kilogram>"]],
+    "<ounce>" : [["oz","ounce","ounces"], 0.028349523125, "mass", ["<kilogram>"]],
     "<gram>"    :  [["g","gram","grams","gramme","grammes"], 1e-3, "mass", ["<kilogram>"]],
     "<grain>" : [["grain","grains","gr"], 6.479891e-5, "mass", ["<kilogram>"]],
     "<dram>"  : [["dram","drams","dr"], 0.0017718452, "mass",["<kilogram>"]],
@@ -277,17 +277,17 @@ SOFTWARE.
 
     /* volume */
     "<liter>" : [["l","L","liter","liters","litre","litres"], 0.001, "volume", ["<meter>","<meter>","<meter>"]],
-    "<gallon>":  [["gal","gallon","gallons"], 0.0037854118, "volume", ["<meter>","<meter>","<meter>"]],
+    "<gallon>":  [["gal","gallon","gallons"], 0.003785411784, "volume", ["<meter>","<meter>","<meter>"]],
     "<gallon-imp>":  [["galimp","gallon-imp","gallons-imp"], 0.0045460900, "volume", ["<meter>","<meter>","<meter>"]],
-    "<quart>":  [["qt","quart","quarts"], 0.00094635295, "volume", ["<meter>","<meter>","<meter>"]],
-    "<pint>":  [["pt","pint","pints"], 0.000473176475, "volume", ["<meter>","<meter>","<meter>"]],
+    "<quart>":  [["qt","quart","quarts"], 0.000946352946, "volume", ["<meter>","<meter>","<meter>"]],
+    "<pint>":  [["pt","pint","pints"], 0.000473176473, "volume", ["<meter>","<meter>","<meter>"]],
     "<pint-imp>":  [["ptimp","pint-imp","pints-imp"], 5.6826125e-4, "volume", ["<meter>","<meter>","<meter>"]],
-    "<cup>":  [["cu","cup","cups"], 0.000236588238, "volume", ["<meter>","<meter>","<meter>"]],
-    "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces"], 2.95735297e-5, "volume", ["<meter>","<meter>","<meter>"]],
+    "<cup>":  [["cu","cup","cups"], 0.0002365882365, "volume", ["<meter>","<meter>","<meter>"]],
+    "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces"], 2.95735295625e-5, "volume", ["<meter>","<meter>","<meter>"]],
     "<fluid-ounce-imp>":  [["flozimp", "floz-imp","fluid-ounce-imp","fluid-ounces-imp"], 2.84130625e-5, "volume", ["<meter>","<meter>","<meter>"]],
-    "<tablespoon>":  [["tb","tbsp","tbs","tablespoon","tablespoons"], 1.47867648e-5, "volume", ["<meter>","<meter>","<meter>"]],
-    "<teaspoon>":  [["tsp","teaspoon","teaspoons"], 4.92892161e-6, "volume", ["<meter>","<meter>","<meter>"]],
-    "<bushel>":  [["bu","bsh","bushel","bushels"], 0.035239072, "volume", ["<meter>","<meter>","<meter>"]],
+    "<tablespoon>":  [["tb","tbsp","tbs","tablespoon","tablespoons"], 1.478676478125e-5, "volume", ["<meter>","<meter>","<meter>"]],
+    "<teaspoon>":  [["tsp","teaspoon","teaspoons"], 4.92892159375e-6, "volume", ["<meter>","<meter>","<meter>"]],
+    "<bushel>":  [["bu","bsh","bushel","bushels"], 0.03523907016688, "volume", ["<meter>","<meter>","<meter>"]],
     "<oilbarrel>":  [["bbl","oilbarrel", "oilbarrels", "oil-barrel","oil-barrels"], 0.158987294928, "volume", ["<meter>","<meter>","<meter>"]],
     "<beerbarrel>":  [["bl","bl-us","beerbarrel", "beerbarrels", "beer-barrel","beer-barrels"], 0.1173477658, "volume", ["<meter>","<meter>","<meter>"]],
     "<beerbarrel-imp>":  [["blimp","bl-imp","beerbarrel-imp", "beerbarrels-imp", "beer-barrel-imp","beer-barrels-imp"], 0.16365924, "volume", ["<meter>","<meter>","<meter>"]],
@@ -295,7 +295,7 @@ SOFTWARE.
     /* speed */
     "<kph>" : [["kph"], 0.277777778, "speed", ["<meter>"], ["<second>"]],
     "<mph>" : [["mph"], 0.44704, "speed", ["<meter>"], ["<second>"]],
-    "<knot>" : [["kt","kn","kts","knot","knots"], 0.514444444, "speed", ["<meter>"], ["<second>"]],
+    "<knot>" : [["kt","kn","kts","knot","knots"], 1852 / 3600, "speed", ["<meter>"], ["<second>"]],
     "<fps>"  : [["fps"], 0.3048, "speed", ["<meter>"], ["<second>"]],
 
     /* acceleration */
@@ -330,7 +330,7 @@ SOFTWARE.
     "<inHg>" : [["inHg"], 3386.3881472, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
     "<torr>" : [["torr"], 133.322368, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
     "<atm>" : [["atm","ATM","atmosphere","atmospheres"], 101325, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
-    "<psi>" : [["psi"], 6894.76, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
+    "<psi>" : [["psi"], 6894.757293168361, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
     "<cmh2o>" : [["cmH2O","cmh2o"], 98.0638, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
     "<inh2o>" : [["inH2O","inh2o"], 249.082052, "pressure", ["<kilogram>"],["<meter>","<second>","<second>"]],
 
@@ -396,7 +396,7 @@ SOFTWARE.
     /* force */
     "<newton>"  : [["N","Newton","newton"], 1.0, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
     "<dyne>"  : [["dyn","dyne"], 1e-5, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
-    "<pound-force>"  : [["lbf","pound-force"], 4.448222, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
+    "<pound-force>"  : [["lbf","pound-force"], 4.4482216152605, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
     "<kilogram-force>"  : [["kgf","kilogram-force", "kilopond", "kp"], 9.80665, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
     "<gram-force>"  : [["gf","gram-force"], 9.80665E-3, "force", ["<kilogram>","<meter>"], ["<second>","<second>"]],
 
@@ -436,7 +436,7 @@ SOFTWARE.
     "<watt>"  : [["W","watt","watts"], 1.0, "power", ["<kilogram>","<meter>","<meter>"], ["<second>","<second>","<second>"]],
     "<volt-ampere>"  : [["VA","volt-ampere"], 1.0, "power", ["<kilogram>","<meter>","<meter>"], ["<second>","<second>","<second>"]],
     "<volt-ampere-reactive>"  : [["var","Var","VAr","VAR","volt-ampere-reactive"], 1.0, "power", ["<kilogram>","<meter>","<meter>"], ["<second>","<second>","<second>"]],
-    "<horsepower>"  :  [["hp","horsepower"], 745.699872, "power", ["<kilogram>","<meter>","<meter>"], ["<second>","<second>","<second>"]],
+    "<horsepower>"  :  [["hp","horsepower"], 745.69987158227022, "power", ["<kilogram>","<meter>","<meter>"], ["<second>","<second>","<second>"]],
 
     /* radiation */
     "<gray>" : [["Gy","gray","grays"], 1.0, "radiation", ["<meter>","<meter>"], ["<second>","<second>"]],
