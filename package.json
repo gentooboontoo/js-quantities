@@ -39,14 +39,16 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "jasmine-node spec/"
+    "test": "make test"
   },
   "bugs": {
     "url": "https://github.com/gentooboontoo/js-quantities/issues"
   },
   "devDependencies": {
-    "eslint": "^7.15.0",
-    "jasmine": "^3.6.3",
-    "rollup": "^2.34.2"
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.6.3",
+    "globals": "^17.15.0",
+    "jasmine": "^7.0.0",
+    "rollup": "^4.69.3"
   }
 }

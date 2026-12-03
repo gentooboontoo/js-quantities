@@ -387,13 +387,14 @@ catch(e) {
 
 ## Tests
 
-Tests are implemented with Jasmine (https://github.com/pivotal/jasmine).
-You could use both HTML and jasmine-node runners.
+Tests are implemented with Jasmine (https://github.com/jasmine/jasmine).
+You can use both HTML and CLI runners. Development tooling requires Node.js
+20.19+, 22.13+, or 24+. Run `npm install` to install the dev dependencies.
 
 To execute specs through HTML runner, just open `SpecRunner.html` file in a
 browser to execute them.
 
-To execute specs through `jasmine-node`, launch:
+To lint, build, and execute specs through the Jasmine CLI, launch:
 
     make test
 
