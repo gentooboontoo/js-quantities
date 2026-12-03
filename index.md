@@ -13,10 +13,10 @@ and browsers. It has **no dependencies**.
 
 ## Installation
 
-Install with `npm install js-quantities` or download latest release v1.8.0 as:
+Install with `npm install js-quantities` or download latest release v1.9.0 as:
 
-* [UMD module](https://raw.github.com/gentooboontoo/js-quantities/v1.8.0/build/quantities.js)
-* [ES module](https://raw.github.com/gentooboontoo/js-quantities/v1.8.0/build/quantities.mjs)
+* [UMD module](https://raw.github.com/gentooboontoo/js-quantities/v1.9.0/build/quantities.js)
+* [ES module](https://raw.github.com/gentooboontoo/js-quantities/v1.9.0/build/quantities.mjs)
 
 ## Usage
 
@@ -27,7 +27,7 @@ Install with `npm install js-quantities` or download latest release v1.8.0 as:
 const Qty = require('js-quantities');
 
 // As ES module
-import Qty from 'js-quantities/esm';
+import Qty from 'js-quantities';
 ```
 
 ### Browsers
@@ -387,13 +387,14 @@ catch(e) {
 
 ## Tests
 
-Tests are implemented with Jasmine (https://github.com/pivotal/jasmine).
-You could use both HTML and jasmine-node runners.
+Tests are implemented with Jasmine (https://github.com/jasmine/jasmine).
+You can use both HTML and CLI runners. Development tooling requires Node.js
+20.19+, 22.13+, or 24+. Run `npm install` to install the dev dependencies.
 
 To execute specs through HTML runner, just open `SpecRunner.html` file in a
 browser to execute them.
 
-To execute specs through `jasmine-node`, launch:
+To lint, build, and execute specs through the Jasmine CLI, launch:
 
     make test
 
