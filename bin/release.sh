@@ -5,8 +5,8 @@ set -e
 VERSION=$(cat RELEASE)
 TAG=v${VERSION}
 
-git add CHANGELOG.md README.md package.json \
-        RELEASE src/quantities.js build/quantities.js build/quantities.mjs
+git add CHANGELOG.md README.md package.json package-lock.json \
+  RELEASE src/quantities.js build/quantities.js build/quantities.mjs
 git commit -m "Release ${TAG}"
 git tag "${TAG}"
 git push github master "${TAG}"
