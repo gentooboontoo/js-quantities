@@ -13,10 +13,10 @@ and browsers. It has **no dependencies**.
 
 ## Installation
 
-Install with `npm install js-quantities` or download latest release v1.8.0 as:
+Install with `npm install js-quantities` or download latest release v1.9.0 as:
 
-* [UMD module](https://raw.github.com/gentooboontoo/js-quantities/v1.8.0/build/quantities.js)
-* [ES module](https://raw.github.com/gentooboontoo/js-quantities/v1.8.0/build/quantities.mjs)
+* [UMD module](https://raw.github.com/gentooboontoo/js-quantities/v1.9.0/build/quantities.js)
+* [ES module](https://raw.github.com/gentooboontoo/js-quantities/v1.9.0/build/quantities.mjs)
 
 ## Usage
 

@@ -2009,6 +2009,6 @@ function simplify(units) {
   });
 }
 
-Qty.version = "1.8.0";
+Qty.version = "1.9.0";
 
 export { Qty as default };

@@ -1,6 +1,24 @@
 Unreleased
 ----------
 
+1.9.0 / 2026-12-03
+------------------
+
+### Added
+
+* Add elementary charge unit (`e`)
+* Add kilogram-force (`kgf`, `kilopond`, `kp`) and gram-force (`gf`) units
+* Support both ES module imports and CommonJS requires using `js-quantities`
+
+### Fixed
+
+* Fix square foot (`sqft`) definition
+* Use exact conversion factors for US customary units and knots
+
+### Changed
+
+* Update development dependencies and modernize lint and test configuration
+
 1.8.0 / 2023-08-21
 ------------------
 
