@@ -1417,6 +1417,25 @@ describe("js-quantities", function() {
           expect(converter(2500)).toEqual(2500);
         });
 
+        it("should convert between speed and pace in both directions", function() {
+          var speed = Qty("1.9054 m/s");
+          var pace = speed.to("min/km");
+          expect(Qty.swiftConverter("m/s", "min/km")(speed.scalar)).toBeCloseTo(pace.scalar, 12);
+          expect(Qty.swiftConverter("min/km", "m/s")(pace.scalar)).toBeCloseTo(speed.scalar, 12);
+        });
+
+        it("should reject zero when converting inverse units", function() {
+          var convert = Qty.swiftConverter("s", "Hz");
+          expect(function() { convert(0); }).toThrowError(Qty.Error, "Divide by zero");
+          expect(function() { convert([1, 0]); }).toThrowError(Qty.Error, "Divide by zero");
+        });
+
+        it("should apply the temperature offset after inverting", function() {
+          var convert = Qty.swiftConverter("1/degK", "tempC");
+          expect(convert(2)).toEqual(Qty(2, "1/degK").to("tempC").scalar);
+          expect(function() { convert(-2); }).toThrowError("Temperatures must not be less than absolute zero");
+        });
+
         it("should convert temperatures", function() {
           var converter = Qty.swiftConverter("tempF", "tempC");
 
@@ -1431,6 +1450,14 @@ describe("js-quantities", function() {
       });
 
       describe("array of values", function() {
+        it("should convert each value to inverse units", function() {
+          var convert = Qty.swiftConverter("kohm", "mS");
+          var values = [2, -4, 0.5];
+          var expected = values.map(function(value) { return Qty(value, "kohm").to("mS").scalar; });
+          expect(convert(values)).toEqual(expected);
+          expect(convert([])).toEqual([]);
+        });
+
         it("should be converted", function() {
           var converter = Qty.swiftConverter("MPa", "bar");
           var values = [250, 10, 15];
