@@ -172,14 +172,27 @@ export function swiftConverter(srcUnits, dstUnits) {
   var srcQty = Qty(srcUnits);
   var dstQty = Qty(dstUnits);
 
-  if (srcQty.eq(dstQty)) {
+  var compatible = srcQty.isCompatible(dstQty);
+  if (compatible && srcQty.eq(dstQty)) {
     return identity;
+  }
+  if (!compatible && (srcQty.isTemperature() || !srcQty.isInverse(dstQty))) {
+    throwIncompatibleUnits(srcQty.units(), dstQty.units());
   }
 
   var convert;
-  if (!srcQty.isTemperature()) {
+  if (compatible && !srcQty.isTemperature()) {
     convert = function(value) {
       return value * srcQty.baseScalar / dstQty.baseScalar;
+    };
+  }
+  else if (!compatible && !dstQty.isTemperature()) {
+    var inverseScale = 1 / srcQty.baseScalar / dstQty.baseScalar;
+    convert = function(value) {
+      if (value === 0) {
+        throw new QtyError("Divide by zero");
+      }
+      return inverseScale / value;
     };
   }
   else {
