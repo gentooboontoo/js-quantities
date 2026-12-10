@@ -341,7 +341,7 @@ var UNITS = {
 
   /* activity */
   "<katal>" :  [["kat","katal","Katal"], 1.0, "activity", ["<mole>"], ["<second>"]],
-  "<unit>"  :  [["U","enzUnit","unit"], 16.667e-16, "activity", ["<mole>"], ["<second>"]],
+  "<unit>"  :  [["U","enzUnit","unit"], 1e-6 / 60, "activity", ["<mole>"], ["<second>"]],
 
   /* capacitance */
   "<farad>" :  [["F","farad","Farad"], 1.0, "capacitance", ["<second>","<second>","<second>","<second>","<ampere>","<ampere>"], ["<meter>", "<meter>", "<kilogram>"]],

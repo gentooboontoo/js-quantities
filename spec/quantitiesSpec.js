@@ -413,6 +413,11 @@ describe("js-quantities", function() {
       expect(qty.to("kg").scalar).toBe(10000);
     });
 
+    it("should convert an enzyme unit as one micromole per minute", function() {
+      expect(Qty("1 U").to("umol/min").scalar).toBeCloseTo(1, 6);
+      expect(Qty("1 umol/min").to("U").scalar).toBeCloseTo(1, 6);
+    });
+
     describe("percents", function() {
       it("should convert from % to unitless", function() {
         expect(Qty("10 %").to("").same(Qty("0.1"))).toBe(true);
