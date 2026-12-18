@@ -148,7 +148,9 @@ SOFTWARE.
    * @returns {number} rounded number
    */
   function round(val, decimals) {
-    return Math.round(val * Math.pow(10, decimals)) / Math.pow(10, decimals);
+    var factor = Math.pow(10, decimals);
+    var scaled = val * factor;
+    return isFinite(scaled) ? Math.round(scaled) / factor : val;
   }
 
   function getFractional(num) {
