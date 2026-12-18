@@ -705,6 +705,12 @@ describe("js-quantities", function() {
       }).toThrowError("Incompatible units: Ohm and S");
     });
 
+    it("keeps large products finite when scaling for decimal rounding", function() {
+      var factor = 0.123456789;
+      expect(Qty(1e300, "m").mul(factor).scalar).toBe(1e300 * factor);
+      expect(Qty(-1e300, "m").mul(factor).scalar).toBe(-1e300 * factor);
+    });
+
     it("should multiply quantities", function() {
       var qty1 = Qty("2.5m");
       var qty2 = Qty("3m");
