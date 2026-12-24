@@ -1,6 +1,10 @@
 Unreleased
 ----------
 
+### Fixed
+
+* Fix `toPrec` for units without numerator (`1/s`): `Qty('5.4 1/s').toPrec(1)` gave `51 1/s`
+
 1.9.0 / 2026-12-03
 ------------------
 

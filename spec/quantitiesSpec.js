@@ -1344,6 +1344,13 @@ describe("js-quantities", function() {
       expect(qty.toPrec(Qty("cm")).toString()).toBe("5.183727034120736 ft");
       expect(qty.toPrec(Qty("mm")).toString()).toBe("5.170603674540684 ft");
     });
+
+    it("should round quantities with units without numerator", function() {
+      expect(Qty("5.4 1/s").toPrec(1).toString()).toBe("5 1/s");
+      expect(Qty("5.4 1/s").toPrec("1 1/s").toString()).toBe("5 1/s");
+      expect(Qty("12.3 1/m2").toPrec(0.5).toString()).toBe("12.5 1/m2");
+      expect(Qty("5.4 1/s").toString(Qty("1 1/s"))).toBe("5 1/s");
+    });
   });
 
   describe("mulSafe", function() {
