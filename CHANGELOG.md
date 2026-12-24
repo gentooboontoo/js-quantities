@@ -1,6 +1,10 @@
 Unreleased
 ----------
 
+### Fixed
+
+* Fix parsing of units mixing negative powers and a denominator (e.g. `J*g^-1/m`)
+
 1.9.0 / 2026-12-03
 ------------------
 

@@ -731,7 +731,7 @@ SOFTWARE.
         top = top.replace(result[0], nx);
       }
       else {
-        bottom = bottom ? bottom + nx : nx;
+        bottom = bottom ? bottom + " " + nx : nx;
         top = top.replace(result[0], "");
       }
     }
