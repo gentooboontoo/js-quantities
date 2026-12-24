@@ -1,6 +1,10 @@
 Unreleased
 ----------
 
+### Fixed
+
+* Fix conversion of `dpi` and `ppi` and base units of `sqft` and `gross`
+
 1.9.0 / 2026-12-03
 ------------------
 

@@ -273,7 +273,7 @@ SOFTWARE.
     /* area */
     "<hectare>":[["hectare"], 10000, "area", ["<meter>","<meter>"]],
     "<acre>":[["acre","acres"], 4046.85642, "area", ["<meter>","<meter>"]],
-    "<sqft>":[["sqft"], 0.09290304, "area", ["<foot>","<foot>"]],
+    "<sqft>":[["sqft"], 0.09290304, "area", ["<meter>","<meter>"]],
 
     /* volume */
     "<liter>" : [["l","L","liter","liters","litre","litres"], 0.001, "volume", ["<meter>","<meter>","<meter>"]],
@@ -453,8 +453,8 @@ SOFTWARE.
     /* resolution / typography */
     "<dot>" : [["dot","dots"], 1, "resolution", ["<each>"]],
     "<pixel>" : [["pixel","px"], 1, "resolution", ["<each>"]],
-    "<ppi>" : [["ppi"], 1, "resolution", ["<pixel>"], ["<inch>"]],
-    "<dpi>" : [["dpi"], 1, "typography", ["<dot>"], ["<inch>"]],
+    "<ppi>" : [["ppi"], 1 / 0.0254, "resolution", ["<each>"], ["<meter>"]],
+    "<dpi>" : [["dpi"], 1 / 0.0254, "typography", ["<each>"], ["<meter>"]],
 
     /* other */
     "<cell>" : [["cells","cell"], 1, "counting", ["<each>"]],
@@ -469,7 +469,7 @@ SOFTWARE.
     "<ppb>" :  [["ppb"],1e-9, "prefix_only", ["<1>"]],
     "<ppt>" :  [["ppt"],1e-12, "prefix_only", ["<1>"]],
     "<ppq>" :  [["ppq"],1e-15, "prefix_only", ["<1>"]],
-    "<gross>" :  [["gr","gross"],144.0, "prefix_only", ["<dozen>","<dozen>"]],
+    "<gross>" :  [["gr","gross"],144.0, "prefix_only", ["<each>"]],
     "<decibel>"  : [["dB","decibel","decibels"], 1.0, "logarithmic", ["<decibel>"]]
   };
 

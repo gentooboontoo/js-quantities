@@ -1585,6 +1585,19 @@ describe("js-quantities", function() {
       });
     });
 
+    describe("Units derived from non-base units", function() {
+      it("should convert dpi and ppi", function() {
+        expect(Qty("254 dpi").to("dots/cm").scalar).toBeCloseTo(100, 10);
+        expect(Qty("1 ppi").to("px/in").scalar).toBeCloseTo(1, 10);
+        expect(Qty("300 dpi").mul("2 in").to("dots").scalar).toBeCloseTo(600, 10);
+      });
+
+      it("should be converted to base units", function() {
+        expect(Qty("1 sqft").toBase().toString()).toBe("0.09290304 m2");
+        expect(Qty("1 gross").toBase().toString()).toBe("144 each");
+      });
+    });
+
     describe("US customary units defined exactly (#153)", function() {
       it("should define volumes from the US gallon of 231 cubic inches", function() {
         expect(Qty("231 in^3").to("gal").scalar).toBeCloseTo(1, 14);
