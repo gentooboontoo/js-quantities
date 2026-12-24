@@ -1301,7 +1301,7 @@ assign(Qty.prototype, {
       precQuantity.scalar
     );
 
-    return Qty(precRoundedResult + this.units());
+    return Qty({"scalar": precRoundedResult, "numerator": this.numerator, "denominator": this.denominator});
   }
 });
 
