@@ -1,6 +1,10 @@
 Unreleased
 ----------
 
+### Fixed
+
+* Define fathom, rod, furlong, league, light-second, light-minute, light-year and astronomical unit exactly
+
 1.9.0 / 2026-12-03
 ------------------
 
