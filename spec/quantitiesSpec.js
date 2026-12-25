@@ -1611,7 +1611,7 @@ describe("js-quantities", function() {
         expect(Qty("1 fathom").to("ft").scalar).toBeCloseTo(6, 13);
         expect(Qty("1 league").to("mi").scalar).toBeCloseTo(3, 14);
         expect(Qty("1 ls").to("m").scalar).toBe(299792458);
-        expect(Qty("60 ls").to("lmin").scalar).toBeCloseTo(1, 14);
+        expect(Qty("1 lmin").to("m").scalar).toBe(60 * 299792458);
         expect(Qty("1 ly").to("m").scalar).toBe(9460730472580800);
         expect(Qty("1 AU").to("m").scalar).toBe(149597870700);
       });
