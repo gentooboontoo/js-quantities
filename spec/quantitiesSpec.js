@@ -202,6 +202,15 @@ describe("js-quantities", function() {
       expect(qty.same(Qty("1 m^2/s^2"))).toBe(true);
     });
 
+    it("should create with negative powers and a denominator", function() {
+      var qty = Qty("1 J*g^-1/m");
+      expect(qty.scalar).toBe(1);
+      expect(qty.numerator).toEqual(["<joule>"]);
+      expect(qty.denominator).toEqual(["<meter>","<gram>"]);
+      expect(Qty("1 kg*s^-2/m").eq(Qty("1 Pa"))).toBe(true);
+      expect(Qty("1 W*m^-2/s").eq(Qty("1 W/m^2*s"))).toBe(true);
+    });
+
     it("should accept powers without ^ syntax (simple)", function() {
       var qty1 = Qty("1 m2");
       var qty2 = Qty("1 m^2");
