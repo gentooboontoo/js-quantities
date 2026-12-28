@@ -1251,10 +1251,12 @@ SOFTWARE.
         return toTempK(this);
       }
 
-      var cached = baseUnitCache[this.units()];
+      // units() can be ambiguous: point and pint are both output as "pt"
+      var cacheKey = this.numerator + "/" + this.denominator;
+      var cached = baseUnitCache[cacheKey];
       if (!cached) {
         cached = toBaseUnits(this.numerator,this.denominator);
-        baseUnitCache[this.units()] = cached;
+        baseUnitCache[cacheKey] = cached;
       }
       return cached.mul(this.scalar);
     },
