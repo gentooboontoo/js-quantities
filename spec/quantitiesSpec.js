@@ -387,6 +387,11 @@ describe("js-quantities", function() {
       expect(qty.toBase().units()).toBe("m2/s2");
     });
 
+    it("should convert point and pint to their own base units", function() {
+      expect(Qty("1 point").toBase().units()).toBe("m");
+      expect(Qty("1 pint").toBase().units()).toBe("m3");
+    });
+
     it("should convert to compatible units", function() {
       var qty = Qty("10 cm");
       expect(qty.to("ft").scalar).toBe(Qty.divSafe(0.1, 0.3048));
