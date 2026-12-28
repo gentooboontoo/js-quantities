@@ -330,6 +330,17 @@ describe("js-quantities", function() {
       }).not.toThrow();
     });
 
+    it("should accept scalars with a trailing decimal point", function() {
+      expect(Qty("2. mg").same(Qty("2 mg"))).toBe(true);
+      expect(Qty("-2.e2mg").same(Qty("-200 mg"))).toBe(true);
+      expect(Qty(".5 mg").same(Qty("0.5 mg"))).toBe(true);
+    });
+
+    it("should still reject scalars with a bare or repeated decimal point", function() {
+      expect(Qty.parse(". mg")).toBeNull();
+      expect(Qty.parse("2..3 mg")).toBeNull();
+    });
+
     it("should allow whitespaces between sign and scalar", function() {
       var qty = Qty("-  1m");
 

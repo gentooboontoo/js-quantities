@@ -652,10 +652,7 @@ function unitSignatureVector() {
 var SIGN = "[+-]";
 var INTEGER = "\\d+";
 var SIGNED_INTEGER = SIGN + "?" + INTEGER;
-var FRACTION = "\\." + INTEGER;
-var FLOAT = "(?:" + INTEGER + "(?:" + FRACTION + ")?" + ")" +
-            "|" +
-            "(?:" + FRACTION + ")";
+var FLOAT = INTEGER + "(?:\\.\\d*)?|\\." + INTEGER;
 var EXPONENT = "[Ee]" + SIGNED_INTEGER;
 var SCI_NUMBER = "(?:" + FLOAT + ")(?:" + EXPONENT + ")?";
 var SIGNED_NUMBER = SIGN + "?\\s*" + SCI_NUMBER;
