@@ -1585,6 +1585,29 @@ describe("js-quantities", function() {
       });
     });
 
+    describe("Spaced fluid ounce aliases (#57)", function() {
+      it("should parse the spaced spellings as US fluid ounces", function() {
+        ["fl oz", "fluid ounce", "fluid ounces"].forEach(function(alias) {
+          expect(Qty.getAliases("floz")).toContain(alias);
+          expect(Qty("8 " + alias).units()).toBe("floz");
+          expect(Qty("1 cup").to(alias).scalar).toBeCloseTo(8, 14);
+        });
+      });
+
+      it("should keep the alias together in compound units and powers", function() {
+        expect(Qty("1 fl oz/min").units()).toBe("floz/min");
+        expect(Qty("1 mg/fl oz").units()).toBe("mg/floz");
+        expect(Qty("1 fluid ounce^2").units()).toBe("floz2");
+        expect(Qty("1 mg/fl oz^2").units()).toBe("mg/floz2");
+        expect(Qty("1 mfl oz^2").units()).toBe("mfloz2");
+      });
+
+      it("should preserve ounces of mass and explicit multiplication", function() {
+        expect(Qty("1 oz").kind()).toBe("mass");
+        expect(Qty("1 fl*oz").units()).toBe("fl*oz");
+      });
+    });
+
     describe("US customary units defined exactly (#153)", function() {
       it("should define volumes from the US gallon of 231 cubic inches", function() {
         expect(Qty("231 in^3").to("gal").scalar).toBeCloseTo(1, 14);
