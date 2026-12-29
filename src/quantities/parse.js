@@ -15,12 +15,23 @@ var SIGNED_NUMBER = SIGN + "?\\s*" + SCI_NUMBER;
 var QTY_STRING = "(" + SIGNED_NUMBER + ")?" + "\\s*([^/]*)(?:\/(.+))?";
 var QTY_STRING_REGEX = new RegExp("^" + QTY_STRING + "$");
 
+var PREFIX_REGEX = Object.keys(PREFIX_MAP).sort(function(a, b) {
+  return b.length - a.length;
+}).join("|");
+var UNIT_NAMES = Object.keys(UNIT_MAP).sort(function(a, b) {
+  return b.length - a.length;
+});
+// Expand powers of multi-word aliases as a whole before treating spaces as multiplication.
+var SPACED_UNITS = UNIT_NAMES.filter(function(unit) {
+  return unit.indexOf(" ") !== -1;
+}).join("|");
+var POWER_UNIT = "((?:" + PREFIX_REGEX + ")?(?:" + SPACED_UNITS + ")|[^ \\*\\d]+?)";
 var POWER_OP = "\\^|\\*{2}";
 // Allow unit powers representing scalar, length, area, volume; 4 is for some
 // special case representations in SI base units.
 var SAFE_POWER = "[01234]";
-var TOP_REGEX = new RegExp ("([^ \\*\\d]+?)(?:" + POWER_OP + ")?(-?" + SAFE_POWER + "(?![a-zA-Z]))");
-var BOTTOM_REGEX = new RegExp("([^ \\*\\d]+?)(?:" + POWER_OP + ")?(" + SAFE_POWER + "(?![a-zA-Z]))");
+var TOP_REGEX = new RegExp(POWER_UNIT + "(?:" + POWER_OP + ")?(-?" + SAFE_POWER + "(?![a-zA-Z]))");
+var BOTTOM_REGEX = new RegExp(POWER_UNIT + "(?:" + POWER_OP + ")?(" + SAFE_POWER + "(?![a-zA-Z]))");
 
 /* parse a string into a unit object.
  * Typical formats like :
@@ -110,12 +121,7 @@ export default function parse(val) {
   }
 }
 
-var PREFIX_REGEX = Object.keys(PREFIX_MAP).sort(function(a, b) {
-  return b.length - a.length;
-}).join("|");
-var UNIT_REGEX = Object.keys(UNIT_MAP).sort(function(a, b) {
-  return b.length - a.length;
-}).join("|");
+var UNIT_REGEX = UNIT_NAMES.join("|");
 /*
  * Minimal boundary regex to support units with Unicode characters
  * \b only works for ASCII

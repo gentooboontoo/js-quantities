@@ -89,7 +89,7 @@ export var UNITS = {
   "<pint>":  [["pt","pint","pints"], 0.000473176473, "volume", ["<meter>","<meter>","<meter>"]],
   "<pint-imp>":  [["ptimp","pint-imp","pints-imp"], 5.6826125e-4, "volume", ["<meter>","<meter>","<meter>"]],
   "<cup>":  [["cu","cup","cups"], 0.0002365882365, "volume", ["<meter>","<meter>","<meter>"]],
-  "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces"], 2.95735295625e-5, "volume", ["<meter>","<meter>","<meter>"]],
+  "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces","fl oz","fluid ounce","fluid ounces"], 2.95735295625e-5, "volume", ["<meter>","<meter>","<meter>"]],
   "<fluid-ounce-imp>":  [["flozimp", "floz-imp","fluid-ounce-imp","fluid-ounces-imp"], 2.84130625e-5, "volume", ["<meter>","<meter>","<meter>"]],
   "<tablespoon>":  [["tb","tbsp","tbs","tablespoon","tablespoons"], 1.478676478125e-5, "volume", ["<meter>","<meter>","<meter>"]],
   "<teaspoon>":  [["tsp","teaspoon","teaspoons"], 4.92892159375e-6, "volume", ["<meter>","<meter>","<meter>"]],

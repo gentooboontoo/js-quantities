@@ -283,7 +283,7 @@ SOFTWARE.
     "<pint>":  [["pt","pint","pints"], 0.000473176473, "volume", ["<meter>","<meter>","<meter>"]],
     "<pint-imp>":  [["ptimp","pint-imp","pints-imp"], 5.6826125e-4, "volume", ["<meter>","<meter>","<meter>"]],
     "<cup>":  [["cu","cup","cups"], 0.0002365882365, "volume", ["<meter>","<meter>","<meter>"]],
-    "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces"], 2.95735295625e-5, "volume", ["<meter>","<meter>","<meter>"]],
+    "<fluid-ounce>":  [["floz","fluid-ounce","fluid-ounces","fl oz","fluid ounce","fluid ounces"], 2.95735295625e-5, "volume", ["<meter>","<meter>","<meter>"]],
     "<fluid-ounce-imp>":  [["flozimp", "floz-imp","fluid-ounce-imp","fluid-ounces-imp"], 2.84130625e-5, "volume", ["<meter>","<meter>","<meter>"]],
     "<tablespoon>":  [["tb","tbsp","tbs","tablespoon","tablespoons"], 1.478676478125e-5, "volume", ["<meter>","<meter>","<meter>"]],
     "<teaspoon>":  [["tsp","teaspoon","teaspoons"], 4.92892159375e-6, "volume", ["<meter>","<meter>","<meter>"]],
@@ -668,12 +668,23 @@ SOFTWARE.
   var QTY_STRING = "(" + SIGNED_NUMBER + ")?" + "\\s*([^/]*)(?:\/(.+))?";
   var QTY_STRING_REGEX = new RegExp("^" + QTY_STRING + "$");
 
+  var PREFIX_REGEX = Object.keys(PREFIX_MAP).sort(function(a, b) {
+    return b.length - a.length;
+  }).join("|");
+  var UNIT_NAMES = Object.keys(UNIT_MAP).sort(function(a, b) {
+    return b.length - a.length;
+  });
+  // Expand powers of multi-word aliases as a whole before treating spaces as multiplication.
+  var SPACED_UNITS = UNIT_NAMES.filter(function(unit) {
+    return unit.indexOf(" ") !== -1;
+  }).join("|");
+  var POWER_UNIT = "((?:" + PREFIX_REGEX + ")?(?:" + SPACED_UNITS + ")|[^ \\*\\d]+?)";
   var POWER_OP = "\\^|\\*{2}";
   // Allow unit powers representing scalar, length, area, volume; 4 is for some
   // special case representations in SI base units.
   var SAFE_POWER = "[01234]";
-  var TOP_REGEX = new RegExp ("([^ \\*\\d]+?)(?:" + POWER_OP + ")?(-?" + SAFE_POWER + "(?![a-zA-Z]))");
-  var BOTTOM_REGEX = new RegExp("([^ \\*\\d]+?)(?:" + POWER_OP + ")?(" + SAFE_POWER + "(?![a-zA-Z]))");
+  var TOP_REGEX = new RegExp(POWER_UNIT + "(?:" + POWER_OP + ")?(-?" + SAFE_POWER + "(?![a-zA-Z]))");
+  var BOTTOM_REGEX = new RegExp(POWER_UNIT + "(?:" + POWER_OP + ")?(" + SAFE_POWER + "(?![a-zA-Z]))");
 
   /* parse a string into a unit object.
    * Typical formats like :
@@ -763,12 +774,7 @@ SOFTWARE.
     }
   }
 
-  var PREFIX_REGEX = Object.keys(PREFIX_MAP).sort(function(a, b) {
-    return b.length - a.length;
-  }).join("|");
-  var UNIT_REGEX = Object.keys(UNIT_MAP).sort(function(a, b) {
-    return b.length - a.length;
-  }).join("|");
+  var UNIT_REGEX = UNIT_NAMES.join("|");
   /*
    * Minimal boundary regex to support units with Unicode characters
    * \b only works for ASCII
